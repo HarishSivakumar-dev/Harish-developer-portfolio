@@ -1,0 +1,82 @@
+.swarm-canvas-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 4500;
+}
+
+.swarm-hud {
+  position: fixed;
+  left: var(--sp-200);
+  bottom: var(--sp-200);
+  z-index: 4600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-100);
+  padding: var(--sp-75) var(--sp-100);
+  border-radius: var(--radius-lg);
+  background-color: rgba(16, 16, 15, 0.88);
+  border: 1px solid rgba(243, 242, 237, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.swarm-hud__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: #70706b;
+  flex-shrink: 0;
+}
+
+.swarm-hud__dot.is-active {
+  background-color: #f8f8f5;
+}
+
+.swarm-hud__dot.is-idle {
+  background-color: #9e9e98;
+}
+
+.swarm-hud__text {
+  color: #c2c1bc;
+}
+
+.swarm-hud__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-50);
+  padding: var(--sp-50) var(--sp-75);
+  border-radius: var(--radius-sm);
+  background-color: #1c1c1b;
+  border: 1px solid rgba(243, 242, 237, 0.22);
+  color: #f3f2ed;
+  cursor: pointer;
+  transition:
+    background-color 300ms var(--ease-base),
+    border-color 300ms var(--ease-base),
+    color 300ms var(--ease-base),
+    transform 300ms var(--ease-base);
+}
+
+.swarm-hud__btn:hover {
+  background-color: #f3f2ed;
+  border-color: #f8f8f5;
+  color: #080808;
+}
+
+.swarm-hud__btn:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 720px) {
+  .swarm-hud {
+    left: var(--sp-100);
+    bottom: var(--sp-100);
+  }
+
+  .swarm-hud__text {
+    display: none;
+  }
+}
