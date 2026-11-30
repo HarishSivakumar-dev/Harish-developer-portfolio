@@ -1,92 +1,140 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Terminal, Cpu, HardDrive, Wifi, ShieldAlert } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { FileText } from '@phosphor-icons/react';
+import { PROFILE_META } from '../data/portfolioContent';
+import { scrollToSectionId } from '../utils/smoothScroll';
 import './Navbar.css';
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [cpuLoad, setCpuLoad] = useState(12);
-  const [timeString, setTimeString] = useState(new Date().toLocaleTimeString());
+const NAV_ITEMS = [
+  { id: 'about', label: 'Profile' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'projects', label: 'Systems' },
+  { id: 'experience', label: 'Timeline' },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export default function Navbar({ activeSection, onOpenResume }) {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+    if (!menuOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
     };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
-    const cpuInterval = setInterval(() => {
-      // Simulate fluctuating cpu load
-      setCpuLoad(Math.floor(8 + Math.random() * 15));
-    }, 3000);
-
-    const timeInterval = setInterval(() => {
-      setTimeString(new Date().toLocaleTimeString());
-    }, 1000);
-
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      clearInterval(cpuInterval);
-      clearInterval(timeInterval);
-    };
-  }, []);
-
-  const toggleMenu = () => setIsOpen(!isOpen);
-
-  const menuItems = [
-    { num: '01', label: 'SYS_INIT', href: '#home' },
-    { num: '02', label: 'SYS_PROFILE', href: '#about' },
-    { num: '03', label: 'TELEMETRY', href: '#skills' },
-    { num: '04', label: 'CONTAINERS', href: '#projects' },
-    { num: '05', label: 'CHANGELOG', href: '#experience' },
-    { num: '06', label: 'HANDSHAKE', href: '#contact' },
-  ];
+  const handleLinkClick = (e, id) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    scrollToSectionId(id);
+  };
 
   return (
-    <header className={`navbar-header ${scrolled ? 'scrolled' : ''}`}>
-      {/* Top Telemetry Diagnostic Row */}
-      <div className="navbar-telemetry">
-        <div className="container telemetry-container">
-          <div className="tel-item"><Wifi size={12} className="tel-icon text-accent" /> CONNECTIVITY: CONNECTED</div>
-          <div className="tel-item"><Cpu size={12} className="tel-icon text-accent" /> CPU_LOAD: {cpuLoad}%</div>
-          <div className="tel-item"><HardDrive size={12} className="tel-icon text-accent" /> NODE: AWS_US_EAST</div>
-          <div className="tel-item hidden-mobile"><ShieldAlert size={12} className="tel-icon text-accent" /> FW_STATUS: ACTIVE</div>
-          <div className="tel-item font-mono sec-active hidden-mobile">STATUS: ONLINE // local_time: {timeString}</div>
-        </div>
-      </div>
+    <header className="pill-nav-shell no-print">
+      <nav className="pill-nav" aria-label="Primary">
+        <a
+          href="#hero"
+          className="pill-nav__brand"
+          onClick={(e) => handleLinkClick(e, 'hero')}
+          aria-current={activeSection === 'hero' ? 'location' : undefined}
+        >
+          <span className="pill-nav__brand-dot" aria-hidden="true" />
+          <span className="button-sm pill-nav__brand-text">{PROFILE_META.brand}</span>
+        </a>
 
-      <nav className="navbar-main">
-        <div className="container navbar-container">
-          <a href="#home" className="navbar-logo">
-            <span className="logo-prompt">harish@sys-core:~$</span>
-            <span className="logo-cursor"></span>
-          </a>
-
-          <ul className={`navbar-menu ${isOpen ? 'active' : ''}`}>
-            {menuItems.map((item) => (
-              <li key={item.label}>
+        <ul className="pill-nav__links">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <li key={item.id}>
                 <a
-                  href={item.href}
-                  className="navbar-link"
-                  onClick={() => setIsOpen(false)}
+                  href={`#${item.id}`}
+                  className={`pill-nav__link title-4 ${isActive ? 'is-active' : ''}`}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={(e) => handleLinkClick(e, item.id)}
                 >
-                  <span className="nav-num">{item.num}</span>
-                  <span className="nav-label">{item.label}</span>
+                  {item.label}
                 </a>
               </li>
-            ))}
-          </ul>
+            );
+          })}
+        </ul>
 
-          <button className="menu-toggle" onClick={toggleMenu} aria-label="Toggle navigation menu">
-            {isOpen ? <X size={18} /> : <Terminal size={18} />}
+        <div className="pill-nav__actions">
+          <button
+            type="button"
+            className="pill-nav__resume button-sm"
+            onClick={() => {
+              setMenuOpen(false);
+              onOpenResume();
+            }}
+          >
+            <FileText size={16} weight="regular" aria-hidden="true" />
+            <span>Resume</span>
+          </button>
+
+          <button
+            type="button"
+            className={`pill-nav__toggle ${menuOpen ? 'is-open' : ''}`}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span className="pill-nav__line pill-nav__line--top" aria-hidden="true" />
+            <span className="pill-nav__line pill-nav__line--bottom" aria-hidden="true" />
           </button>
         </div>
       </nav>
+
+      <div
+        id="mobile-nav-drawer"
+        className={`pill-drawer ${menuOpen ? 'is-open' : ''}`}
+        aria-hidden={!menuOpen}
+      >
+        <div className="pill-drawer__inner">
+          <span className="caption-4 pill-drawer__eyebrow">System Navigation</span>
+          <ul className="pill-drawer__list">
+            {NAV_ITEMS.map((item, idx) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li
+                  key={item.id}
+                  className="pill-drawer__item"
+                  style={{ '--stagger-ms': `${Math.min(idx * 60, 360)}ms` }}
+                >
+                  <a
+                    href={`#${item.id}`}
+                    className={`pill-drawer__link heading-4 ${isActive ? 'is-active' : ''}`}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={(e) => handleLinkClick(e, item.id)}
+                    tabIndex={menuOpen ? 0 : -1}
+                  >
+                    <span className="caption-4 pill-drawer__idx">0{idx + 1}</span>
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="pill-drawer__foot">
+            <button
+              type="button"
+              className="swarm-btn swarm-btn--primary button-md"
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenResume();
+              }}
+            >
+              <FileText size={16} weight="regular" aria-hidden="true" />
+              <span>Open Printable Resume</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </header>
   );
-};
-
-export default Navbar;
+}
