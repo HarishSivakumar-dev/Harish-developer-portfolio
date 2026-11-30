@@ -1,0 +1,147 @@
+/* Monochromatic Graphite Architectural Diagram Board (Embedded cleanly inside Paper Light Project Cards) */
+
+.arch-svg-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-100);
+  padding: var(--sp-100);
+  border-radius: var(--radius-xl);
+  background-color: #141413;
+  border: 1px solid #2c2c2a;
+}
+
+.arch-svg-box__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-100);
+  padding: var(--sp-75) var(--sp-100);
+  border-radius: var(--radius-sm);
+  background-color: #1c1c1b;
+  border: 1px solid rgba(243, 242, 237, 0.1);
+}
+
+.arch-svg-box__title {
+  color: #f3f2ed;
+}
+
+.arch-svg-box__hint {
+  color: #9e9e98;
+}
+
+.arch-svg-canvas {
+  position: relative;
+  height: 312px;
+  border-radius: var(--radius-sm);
+  background-color: #0d0d0c;
+  background-image:
+    linear-gradient(to right, rgba(243, 242, 237, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 242, 237, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 1px solid rgba(243, 242, 237, 0.12);
+  overflow: hidden;
+}
+
+.arch-svg-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.arch-svg-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-25);
+  min-width: 124px;
+  padding: var(--sp-75) var(--sp-100);
+  border-radius: var(--radius-md);
+  background-color: #1d1d1c;
+  border: 1px solid rgba(243, 242, 237, 0.22);
+  color: #f3f2ed;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 300ms var(--ease-base),
+    border-color 300ms var(--ease-base),
+    color 300ms var(--ease-base),
+    transform 300ms var(--ease-base);
+}
+
+.arch-svg-node:hover {
+  background-color: #282826;
+  border-color: #d0cfc9;
+  transform: translate(-50%, -54%);
+  z-index: 4;
+}
+
+.arch-svg-node.is-neighbor {
+  border-color: #b5b4ae;
+}
+
+.arch-svg-node.is-selected {
+  background-color: #f3f2ed;
+  border-color: #ffffff;
+  color: #0b0b0a;
+  transform: translate(-50%, -54%);
+  z-index: 5;
+}
+
+.arch-svg-node__layer {
+  color: #9e9e98;
+}
+
+.arch-svg-node__label {
+  color: inherit;
+}
+
+.arch-svg-node.is-selected .arch-svg-node__layer {
+  color: #4e4e4a;
+}
+
+.arch-svg-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-50);
+  padding: var(--sp-100);
+  border-radius: var(--radius-sm);
+  background-color: #1c1c1b;
+  border: 1px solid rgba(243, 242, 237, 0.1);
+}
+
+.arch-svg-inspector__title {
+  color: #f3f2ed;
+}
+
+.arch-svg-inspector__info {
+  color: #c2c1bc;
+}
+
+@media (max-width: 700px) {
+  .arch-svg-canvas {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-75);
+    padding: var(--sp-100);
+  }
+
+  .arch-svg-lines {
+    display: none;
+  }
+
+  .arch-svg-node {
+    position: static;
+    transform: none;
+    width: 100%;
+  }
+
+  .arch-svg-node:hover,
+  .arch-svg-node.is-selected {
+    transform: none;
+  }
+}
