@@ -1,0 +1,57 @@
+.portrait-loupe-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait-loupe-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 6;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.34),
+    inset 0 0 0 1px rgba(243, 242, 237, 0.55);
+  transition: opacity 220ms var(--ease-base);
+}
+
+.portrait-loupe-lens.is-active {
+  opacity: 1;
+}
+
+.portrait-loupe-zoom-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none !important;
+  max-height: none !important;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.portrait-loupe-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.portrait-loupe-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(13, 13, 13, 0.55);
+  pointer-events: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .portrait-loupe-lens {
+    display: none;
+  }
+}
+
