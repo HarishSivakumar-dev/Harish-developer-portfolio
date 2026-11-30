@@ -1,0 +1,101 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-300);
+  align-items: start;
+}
+
+.contact-direct-card,
+.contact-form-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-300);
+  padding: var(--sp-300);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+}
+
+.contact-detail-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-100);
+  padding: var(--sp-200);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.contact-links-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-100);
+}
+
+.contact-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-75);
+}
+
+.contact-form-field input,
+.contact-form-field textarea {
+  width: 100%;
+  padding: var(--sp-100) var(--sp-200);
+  border-radius: var(--radius-md);
+  background-color: #0b0b0a;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 24px;
+  resize: vertical;
+  transition: border-color 300ms var(--ease-base);
+}
+
+.contact-form-field input:focus,
+.contact-form-field textarea:focus {
+  outline: none;
+  border-color: var(--border-active);
+}
+
+.contact-form-field input[aria-invalid='true'],
+.contact-form-field textarea[aria-invalid='true'] {
+  border-color: #f3f2ed;
+}
+
+.contact-field-error {
+  color: #f3f2ed;
+}
+
+.contact-banner {
+  padding: var(--sp-100) var(--sp-200);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+}
+
+.contact-banner--error {
+  background-color: var(--bg-inset);
+  border-color: #f3f2ed;
+  color: #f3f2ed;
+}
+
+.contact-banner--ok {
+  background-color: #f3f2ed;
+  border-color: #f8f8f5;
+  color: #080808;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-direct-card,
+  .contact-form-card {
+    padding: var(--sp-200);
+  }
+}
