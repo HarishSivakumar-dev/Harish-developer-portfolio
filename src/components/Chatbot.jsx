@@ -64,36 +64,11 @@ export default function Chatbot() {
     setIsTyping(true);
 
     try {
-      const endpoints = [
-        `${API_BASE_URL}/api/v1/chat/send`,
-        '/api/v1/chat/send',
-        `${API_BASE_URL}/v1/chat/send`,
-        `${API_BASE_URL}/api/chat/send`,
-      ];
-
-      let response;
-      for (const url of endpoints) {
-        try {
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ message: text }),
-          });
-          if (res.ok) {
-            response = res;
-            break;
-          }
-          response = res;
-        } catch {
-          // Network error, try next candidate
-        }
-      }
-
-      if (!response) {
-        throw new Error('Network failure: Unable to reach assistant server.');
-      }
+      const response = await fetch(`${API_BASE_URL}/v1/chat/send`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text }),
+      });
 
       let botResponseText = '';
       if (!response.ok) {

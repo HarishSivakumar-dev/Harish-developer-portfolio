@@ -7,9 +7,11 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://harish-dev-backend-v2.onrender.com',
+        target: 'http://localhost:8080',
         changeOrigin: true,
-        secure: true,
+        configure(proxy) {
+          proxy.on('proxyReq', (req) => req.removeHeader('origin'))
+        },
       },
     },
   },

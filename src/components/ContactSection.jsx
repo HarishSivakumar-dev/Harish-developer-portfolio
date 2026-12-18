@@ -69,7 +69,7 @@ export default function ContactSection({ onOpenResume }) {
     setFieldErrors({});
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/email/send`, {
+      const response = await fetch(`${API_BASE_URL}/email/send`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -90,7 +90,7 @@ export default function ContactSection({ onOpenResume }) {
         setError(errText || `Delivery failed with server status ${response.status}. Try direct email.`);
       }
     } catch {
-      setError(`Delivery failed because ${API_BASE_URL} did not respond. Use direct email below.`);
+      setError(`Delivery failed because the server did not respond. Use direct email below.`);
     } finally {
       setLoading(false);
     }
